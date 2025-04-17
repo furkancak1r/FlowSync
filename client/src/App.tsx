@@ -5,6 +5,7 @@ import SignupPage from "@/pages/SignupPage";
 import HomePage from "@/pages/HomePage";
 import { useAuth } from "@/context/AuthContext";
 import { useEffect } from "react";
+import GlowCursor from "@/components/common/GlowCursor";
 
 function App() {
   const { user, loading } = useAuth();
@@ -29,13 +30,16 @@ function App() {
   }
 
   return (
-    <Switch>
-      <Route path="/login" component={LoginPage} />
-      <Route path="/signup" component={SignupPage} />
-      <Route path="/board" component={HomePage} />
-      <Route path="/" component={HomePage} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <GlowCursor />
+      <Switch>
+        <Route path="/login" component={LoginPage} />
+        <Route path="/signup" component={SignupPage} />
+        <Route path="/board" component={HomePage} />
+        <Route path="/" component={HomePage} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
