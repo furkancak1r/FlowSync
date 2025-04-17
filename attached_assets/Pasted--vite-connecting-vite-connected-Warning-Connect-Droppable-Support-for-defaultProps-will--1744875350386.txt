@@ -1,0 +1,21 @@
+[vite] connecting...
+[vite] connected.
+Warning: Connect(Droppable): Support for defaultProps will be removed from memo components in a future major release. Use JavaScript default parameters instead.
+    at div
+    at KanbanColumn (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/src/components/kanban/KanbanColumn.tsx?t=1744875270217:24:3)
+    at div
+    at Provider (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-beautiful-dnd.js?v=a37320c4:1738:20)
+    at App (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-beautiful-dnd.js?v=a37320c4:8281:25)
+    at ErrorBoundary2 (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-beautiful-dnd.js?v=a37320c4:2778:35)
+    at DragDropContext (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-beautiful-dnd.js?v=a37320c4:8401:19)
+    at KanbanBoard (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/src/components/kanban/KanbanBoard.tsx?t=1744875270217:31:59)
+    at div
+    at main
+    at div
+    at HomePage (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/src/pages/HomePage.tsx?t=1744875270217:24:23)
+    at Route (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=a37320c4:323:16)
+    at Switch (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=a37320c4:379:17)
+    at App (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/src/App.tsx?t=1744875270217&v=ncRf8depqAhyhoBmcMw27:27:29)
+    at KanbanProvider (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/src/context/KanbanContext.tsx?t=1744875270217:28:34)
+    at AuthProvider (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/src/context/AuthContext.tsx:21:32)
+    at QueryClientProvider (https://4b15c079-985a-486c-9dd1-67039bbe68df-00-3k5papdqz5lqy.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=a37320c4:2805:3)

@@ -1,3 +1,6 @@
+// Import the warning suppressor first to make sure it runs before any React rendering
+import "./suppressWarnings";
+
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
