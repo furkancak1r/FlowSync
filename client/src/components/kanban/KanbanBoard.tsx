@@ -122,7 +122,7 @@ export default function KanbanBoard() {
   return (
     <>
       <DragDropContext onDragEnd={onDragEnd}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-full pb-6">
           {Object.values(board.columns)
             .sort((a, b) => a.order - b.order)
             .map((column) => (
@@ -140,10 +140,12 @@ export default function KanbanBoard() {
             ))}
           
           {userData?.isManager && (
-            <div className="flex items-center justify-center h-24 bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg">
+            <div 
+              className="flex items-center justify-center h-full min-h-[200px] bg-gray-900/40 backdrop-blur-sm border-2 border-dashed border-purple-800/40 rounded-xl animate-pulse-glow"
+            >
               <Button 
                 variant="outline" 
-                className="flex items-center space-x-2"
+                className="glow-button flex items-center space-x-2"
                 onClick={handleAddColumn}
               >
                 <Plus className="h-5 w-5" />
@@ -158,7 +160,7 @@ export default function KanbanBoard() {
       <div className="fixed right-6 bottom-6 md:hidden">
         <Button
           size="lg"
-          className="h-14 w-14 rounded-full shadow-lg flex items-center justify-center"
+          className="h-14 w-14 rounded-full glow-button flex items-center justify-center animate-pulse-glow"
           onClick={() => handleAddTask(Object.values(board.columns)[0]?.id || "")}
         >
           <Plus className="h-6 w-6" />
