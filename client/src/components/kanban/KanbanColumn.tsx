@@ -79,7 +79,8 @@ export default function KanbanColumn({
       <Droppable droppableId={column.id}>
         {(provided, snapshot) => (
           <div
-            className={`flex-1 p-4 overflow-y-auto space-y-3 ${snapshot.isDraggingOver ? 'column-drop-active' : ''}`}
+            className={`flex-1 p-4 space-y-3 ${snapshot.isDraggingOver ? 'column-drop-active' : ''}`}
+            style={{ minHeight: '100px' }}
             ref={provided.innerRef}
             {...provided.droppableProps}
           >

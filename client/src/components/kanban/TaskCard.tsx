@@ -102,7 +102,16 @@ export default function TaskCard({
       className={`task-card gradient-border ${snapshot.isDragging ? 'card-dragging' : ''} ${hovered ? categoryStyles.glow : ''}`}
       style={{
         ...provided.draggableProps.style,
-        transition: snapshot.isDragging ? 'transform 0.05s ease-out' : 'all 0.3s ease-in-out'
+        // When dragging, use a faster transition but only for transform properties
+        transition: snapshot.isDragging 
+          ? 'transform 0.01s linear' 
+          : 'all 0.3s ease-in-out',
+        // Force to be visible and on top while dragging
+        ...(snapshot.isDragging && {
+          transformOrigin: 'center center',
+          position: 'relative',
+          zIndex: 9999
+        })
       }}
     >
       <div className="flex justify-between items-start">
