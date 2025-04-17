@@ -6,8 +6,8 @@ import {
   User as FirebaseAuthUser,
   updateProfile
 } from "firebase/auth";
-import { auth, database } from "./firebase";
-import { ref, set, get } from "firebase/database";
+import { doc, setDoc, getDoc } from "firebase/firestore";
+import { auth, db } from "./firebase";
 
 // Types
 export type AuthError = {
@@ -23,20 +23,20 @@ export const createUser = async (
 ): Promise<FirebaseAuthUser> => {
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    
+
     // Update the user's profile with the display name
     if (userCredential.user) {
       await updateProfile(userCredential.user, { displayName });
-      
+
       // Set the default role to regular user (not manager)
-      await set(ref(database, `users/${userCredential.user.uid}`), {
+      await setDoc(doc(db, "users", userCredential.user.uid), {
         email,
         displayName,
         isManager: false,
         createdAt: new Date().toISOString()
       });
     }
-    
+
     return userCredential.user;
   } catch (error: any) {
     console.error("Error creating user:", error);
@@ -71,14 +71,14 @@ export const signOut = async (): Promise<void> => {
 // Check if the current user is a manager
 export const isUserManager = async (uid: string): Promise<boolean> => {
   try {
-    const userRef = ref(database, `users/${uid}`);
-    const snapshot = await get(userRef);
-    
+    const userRef = doc(db, "users", uid);
+    const snapshot = await getDoc(userRef);
+
     if (snapshot.exists()) {
-      const userData = snapshot.val();
+      const userData = snapshot.data();
       return userData.isManager === true;
     }
-    
+
     return false;
   } catch (error) {
     console.error("Error checking manager status:", error);
