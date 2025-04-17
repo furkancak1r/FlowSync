@@ -2,8 +2,9 @@ import { Droppable, Draggable } from "react-beautiful-dnd";
 import { KanbanColumn as ColumnType, KanbanTask } from "@shared/schema";
 import TaskCard from "./TaskCard";
 import { Button } from "@/components/ui/button";
-import { Plus, Edit, Trash } from "lucide-react";
+import { Plus, Edit, Trash, ArrowUpRight } from "lucide-react";
 import { useKanban } from "@/context/KanbanContext";
+import { useState } from "react";
 
 interface KanbanColumnProps {
   column: ColumnType;
@@ -27,6 +28,7 @@ export default function KanbanColumn({
   isManager
 }: KanbanColumnProps) {
   const { removeColumn } = useKanban();
+  const [isHovered, setIsHovered] = useState(false);
   
   const handleDeleteColumn = () => {
     onDeleteColumn(column.id, async () => {
@@ -35,11 +37,16 @@ export default function KanbanColumn({
   };
   
   return (
-    <div className="kanban-column" data-column-id={column.id}>
-      <div className="p-4 border-b border-gray-200 flex justify-between items-center">
+    <div 
+      className={`kanban-column gradient-border ${isHovered ? 'animate-float' : ''}`} 
+      data-column-id={column.id}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div className="kanban-column-header">
         <div className="flex items-center">
-          <h2 className="text-lg font-semibold text-gray-900">{column.title}</h2>
-          <span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+          <h2 className="kanban-column-title animate-glow">{column.title}</h2>
+          <span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-900/40 text-purple-100 border border-purple-700/30">
             {tasks.length}
           </span>
         </div>
@@ -50,7 +57,7 @@ export default function KanbanColumn({
               variant="ghost"
               size="icon"
               onClick={onEditColumn}
-              className="h-8 w-8 p-1 text-gray-500 hover:bg-gray-100"
+              className="h-8 w-8 p-1 text-purple-300 hover:bg-purple-800/40 hover:text-white transition-colors"
             >
               <Edit className="h-5 w-5" />
               <span className="sr-only">Edit column</span>
@@ -60,7 +67,7 @@ export default function KanbanColumn({
               variant="ghost"
               size="icon"
               onClick={handleDeleteColumn}
-              className="h-8 w-8 p-1 text-gray-500 hover:bg-gray-100"
+              className="h-8 w-8 p-1 text-purple-300 hover:bg-purple-800/40 hover:text-white transition-colors"
             >
               <Trash className="h-5 w-5" />
               <span className="sr-only">Delete column</span>
@@ -94,13 +101,13 @@ export default function KanbanColumn({
         )}
       </Droppable>
       
-      <div className="p-4 border-t border-gray-200">
+      <div className="p-4 border-t border-purple-900/30 bg-gradient-to-b from-transparent to-purple-900/10">
         <Button
           variant="outline"
-          className="w-full flex justify-center items-center"
+          className="w-full flex justify-center items-center glow-button"
           onClick={onAddTask}
         >
-          <Plus className="h-5 w-5 mr-2 text-gray-400" />
+          <Plus className="h-5 w-5 mr-2" />
           Add Task
         </Button>
       </div>

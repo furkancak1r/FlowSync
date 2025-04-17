@@ -46,40 +46,70 @@ export default function TaskCard({
     });
   };
 
-  // Get category badge color
+  // Get category badge color and glow
   const getCategoryColor = (category?: string) => {
     switch (category) {
       case 'Design':
-        return 'bg-blue-100 text-blue-800';
+        return {
+          bg: 'bg-blue-900/40 border border-blue-600/30',
+          text: 'text-blue-300',
+          glow: 'shadow-[0_0_10px_rgba(37,99,235,0.5)]'
+        };
       case 'Frontend':
-        return 'bg-green-100 text-green-800';
+        return {
+          bg: 'bg-green-900/40 border border-green-600/30',
+          text: 'text-green-300',
+          glow: 'shadow-[0_0_10px_rgba(34,197,94,0.5)]'
+        };
       case 'Backend':
-        return 'bg-purple-100 text-purple-800';
+        return {
+          bg: 'bg-purple-900/40 border border-purple-600/30',
+          text: 'text-purple-300',
+          glow: 'shadow-[0_0_10px_rgba(147,51,234,0.5)]'
+        };
       case 'Research':
-        return 'bg-yellow-100 text-yellow-800';
+        return {
+          bg: 'bg-yellow-900/40 border border-yellow-600/30',
+          text: 'text-yellow-300',
+          glow: 'shadow-[0_0_10px_rgba(234,179,8,0.5)]'
+        };
       case 'Setup':
-        return 'bg-gray-100 text-gray-800';
+        return {
+          bg: 'bg-gray-900/40 border border-gray-600/30',
+          text: 'text-gray-300',
+          glow: 'shadow-[0_0_10px_rgba(107,114,128,0.5)]'
+        };
       default:
-        return 'bg-gray-100 text-gray-800';
+        return {
+          bg: 'bg-gray-900/40 border border-gray-600/30',
+          text: 'text-gray-300',
+          glow: 'shadow-[0_0_10px_rgba(107,114,128,0.5)]'
+        };
     }
   };
   
+  const categoryStyles = task.category ? getCategoryColor(task.category) : { bg: '', text: '', glow: '' };
+  const [hovered, setHovered] = useState(false);
+
   return (
     <div
       ref={provided.innerRef}
       {...provided.draggableProps}
       {...provided.dragHandleProps}
       onClick={handleClickOutside}
-      className={`task-card ${snapshot.isDragging ? 'card-dragging' : ''}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={`task-card gradient-border ${snapshot.isDragging ? 'card-dragging' : ''} ${hovered ? categoryStyles.glow : ''}`}
       style={{
         ...provided.draggableProps.style,
+        transition: 'all 0.3s ease'
       }}
     >
       <div className="flex justify-between items-start">
-        <h3 className="text-sm font-medium text-gray-900">{task.title}</h3>
+        <h3 className="text-sm font-medium text-white glow-text">{task.title}</h3>
         <div className="dropdown relative">
           <button
-            className="p-1 rounded-full text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+            className="p-1 rounded-full text-purple-300 hover:bg-purple-800/40 hover:text-white transition-colors focus:outline-none"
             onClick={handleMenuToggle}
           >
             <MoreVertical className="h-4 w-4" />
@@ -90,10 +120,10 @@ export default function TaskCard({
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200"
+              className="absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-sm rounded-md shadow-lg py-1 z-50 border border-purple-800/30"
             >
               <button
-                className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                className="block w-full text-left px-4 py-2 text-sm text-purple-200 hover:bg-purple-800/30"
                 onClick={handleEdit}
               >
                 <div className="flex items-center">
@@ -102,7 +132,7 @@ export default function TaskCard({
                 </div>
               </button>
               <button
-                className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                className="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-purple-800/30"
                 onClick={handleDelete}
               >
                 <div className="flex items-center">
@@ -116,19 +146,19 @@ export default function TaskCard({
       </div>
       
       {task.description && (
-        <p className="mt-2 text-sm text-gray-600">{task.description}</p>
+        <p className="mt-2 text-sm text-gray-300/90">{task.description}</p>
       )}
       
       <div className="mt-3 flex items-center justify-between">
         {task.category && (
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getCategoryColor(task.category)}`}>
+          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${categoryStyles.bg} ${categoryStyles.text}`}>
             {task.category}
           </span>
         )}
         
         {task.assigneeId && (
           <div className="flex -space-x-1">
-            <div className="h-6 w-6 rounded-full ring-2 ring-white bg-gray-200 flex items-center justify-center text-xs text-gray-600 font-medium">
+            <div className="h-6 w-6 rounded-full bg-purple-900/60 border border-purple-500/50 flex items-center justify-center text-xs text-purple-200 font-medium shadow-[0_0_10px_rgba(147,51,234,0.3)]">
               {task.assigneeId.slice(0, 2).toUpperCase()}
             </div>
           </div>
