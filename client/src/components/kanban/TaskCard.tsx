@@ -102,7 +102,7 @@ export default function TaskCard({
       className={`task-card gradient-border ${snapshot.isDragging ? 'card-dragging' : ''} ${hovered ? categoryStyles.glow : ''}`}
       style={{
         ...provided.draggableProps.style,
-        transition: 'all 0.3s ease'
+        transition: snapshot.isDragging ? 'transform 0.05s ease-out' : 'all 0.3s ease-in-out'
       }}
     >
       <div className="flex justify-between items-start">
