@@ -55,6 +55,34 @@ export const KanbanProvider = ({ children }: KanbanProviderProps) => {
     return () => unsubscribe();
   }, []);
 
+  // Helper function to create initial columns
+  const createInitialColumns = async () => {
+    try {
+      // Check if there are no columns
+      if (Object.keys(board.columns).length === 0) {
+        console.log("Creating initial columns...");
+        
+        // Create the three default columns in sequence
+        await createColumn("To Do", 0);
+        await createColumn("In Progress", 1);
+        await createColumn("Done", 2);
+        
+        toast({
+          title: "Board initialized",
+          description: "Default columns have been created.",
+          variant: "default"
+        });
+      }
+    } catch (error) {
+      console.error("Error creating initial columns:", error);
+      toast({
+        title: "Error",
+        description: "Failed to create initial columns.",
+        variant: "destructive"
+      });
+    }
+  };
+
   // Initialize and subscribe to board updates
   useEffect(() => {
     if (!user) return;
@@ -64,10 +92,16 @@ export const KanbanProvider = ({ children }: KanbanProviderProps) => {
     const unsubscribe = subscribeToBoard((updatedBoard: KanbanBoard) => {
       setBoard(updatedBoard);
       setLoading(false);
+      
+      // Check if we need to create initial columns
+      if (Object.keys(updatedBoard.columns).length === 0) {
+        createInitialColumns();
+      }
     });
 
     return () => unsubscribe();
-  }, [user]);
+  }, [user]);  // eslint-disable-line react-hooks/exhaustive-deps
+  // We're intentionally not including all dependencies to avoid infinite loops
 
   // Process pending actions when online
   useEffect(() => {
