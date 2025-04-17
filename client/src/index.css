@@ -21,8 +21,10 @@
     @apply rotate-1 shadow-xl scale-105;
     box-shadow: 0 0 40px rgba(124, 58, 237, 0.7), 0 0 15px rgba(124, 58, 237, 0.4);
     /* Make absolutely sure this stays on top of everything */
-    z-index: 9999 !important;
-    position: relative !important;
+    z-index: 9999;
+    position: fixed !important;
+    top: 0;
+    left: 0;
     pointer-events: none !important;
   }
   

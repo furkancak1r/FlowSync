@@ -7,18 +7,18 @@ export default function ConnectionStatus() {
   
   if (isOnline && !hasPendingChanges) {
     return (
-      <div className="mb-4 px-3 py-2 flex items-center justify-between bg-green-50 border border-green-200 rounded-md shadow-sm">
+      <div className="mb-4 px-3 py-2 flex items-center justify-between bg-primary border border-primary/20 rounded-md shadow-sm">
         <div className="flex items-center">
-          <svg className="h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="h-5 w-5 text-primary-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14M12 5l7 7-7 7" />
           </svg>
-          <span className="ml-2 text-sm font-medium text-green-800">
+          <span className="ml-2 text-sm font-medium text-primary-foreground">
             Connected - Updates will sync in real-time
           </span>
         </div>
         <div>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-            <svg className="-ml-0.5 mr-1.5 h-2 w-2 text-green-400" fill="currentColor" viewBox="0 0 8 8">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-foreground text-primary">
+            <svg className="-ml-0.5 mr-1.5 h-2 w-2 text-primary" fill="currentColor" viewBox="0 0 8 8">
               <circle cx="4" cy="4" r="3" />
             </svg>
             Online
