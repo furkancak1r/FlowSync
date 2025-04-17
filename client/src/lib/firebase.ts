@@ -19,8 +19,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const database = getDatabase(app);
 
-// Connect to emulators in development mode
-if (import.meta.env.DEV) {
+// Connect to emulators in development mode, but only if explicitly enabled
+// Set this to false by default to avoid connection errors
+const useEmulators = false;
+
+if (import.meta.env.DEV && useEmulators) {
   try {
     connectAuthEmulator(auth, "http://localhost:9099");
     connectDatabaseEmulator(database, "localhost", 9000);

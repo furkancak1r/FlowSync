@@ -62,6 +62,8 @@ export default function SignupForm({ onSignIn }: SignupFormProps) {
         errorMessage = "Invalid email address";
       } else if (error.code === "auth/weak-password") {
         errorMessage = "Password is too weak";
+      } else if (error.code === "auth/network-request-failed") {
+        errorMessage = "Network error. Please check your internet connection and try again.";
       }
       
       toast({

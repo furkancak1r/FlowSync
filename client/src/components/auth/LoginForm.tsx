@@ -50,6 +50,8 @@ export default function LoginForm({ onSignUp }: LoginFormProps) {
         errorMessage = "Invalid email or password";
       } else if (error.code === "auth/too-many-requests") {
         errorMessage = "Too many failed login attempts. Please try again later.";
+      } else if (error.code === "auth/network-request-failed") {
+        errorMessage = "Network error. Please check your internet connection and try again.";
       }
       
       toast({
