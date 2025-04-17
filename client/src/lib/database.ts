@@ -8,7 +8,9 @@ import {
   query,
   orderBy,
   serverTimestamp,
-  DocumentData
+  DocumentData,
+  onSnapshot,
+  where
 } from "firebase/firestore";
 import { db } from "./firebase";
 import { KanbanBoard, KanbanColumn, KanbanTask } from "@shared/schema";
@@ -129,23 +131,94 @@ export const getBoard = async (): Promise<KanbanBoard> => {
       ...doc.data()
     })) as KanbanColumn[];
 
-    const tasks = tasksSnapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    })) as KanbanTask[];
+    const tasks = tasksSnapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        ...data,
+        createdAt: data.createdAt?.toDate() || new Date()
+      };
+    }) as KanbanTask[];
 
-    return { columns, tasks };
+    return { 
+      columns: columns.reduce((acc, column) => {
+        acc[column.id] = column;
+        return acc;
+      }, {} as Record<string, KanbanColumn>),
+      tasks: tasks.reduce((acc, task) => {
+        acc[task.id] = task;
+        return acc;
+      }, {} as Record<string, KanbanTask>)
+    };
   } catch (error) {
     console.error("Error getting board:", error);
     throw error;
   }
 };
 
-// Realtime listeners -  Firestore doesn't have the same direct equivalent of onValue.  Consider using a different approach like polling or a dedicated subscription service.
-//This section is commented out because a direct equivalent for onValue in Firestore is not straightforward.
-// export const subscribeToBoard = (
-//   callback: (board: KanbanBoard) => void
-// ): (() => void) => {
-//   //Implementation for Firestore subscription would need a different strategy (e.g., polling or a dedicated service)
-//   return () => {};
-// };
+// Realtime listeners for Firestore using onSnapshot
+
+export const subscribeToBoard = (
+  callback: (board: KanbanBoard) => void
+): (() => void) => {
+  try {
+    const columnsRef = collection(db, "columns");
+    const tasksRef = collection(db, "tasks");
+    
+    // Subscribe to columns collection
+    const columnsUnsubscribe = onSnapshot(
+      query(columnsRef, orderBy("order")),
+      (columnsSnapshot) => {
+        // Subscribe to tasks collection
+        const tasksUnsubscribe = onSnapshot(
+          query(tasksRef, orderBy("order")),
+          (tasksSnapshot) => {
+            const columns = columnsSnapshot.docs.map(doc => ({
+              id: doc.id,
+              ...doc.data()
+            })) as KanbanColumn[];
+  
+            const tasks = tasksSnapshot.docs.map(doc => {
+              const data = doc.data();
+              // Convert Firestore Timestamp to JavaScript Date
+              return {
+                id: doc.id,
+                ...data,
+                createdAt: data.createdAt?.toDate() || new Date()
+              };
+            }) as KanbanTask[];
+  
+            callback({ 
+              columns: columns.reduce((acc, column) => {
+                acc[column.id] = column;
+                return acc;
+              }, {} as Record<string, KanbanColumn>),
+              tasks: tasks.reduce((acc, task) => {
+                acc[task.id] = task;
+                return acc;
+              }, {} as Record<string, KanbanTask>)
+            });
+          },
+          (error) => {
+            console.error("Error subscribing to tasks:", error);
+          }
+        );
+        
+        // Return a combined unsubscribe function
+        return () => {
+          columnsUnsubscribe();
+          tasksUnsubscribe();
+        };
+      },
+      (error) => {
+        console.error("Error subscribing to columns:", error);
+        return () => {};
+      }
+    );
+    
+    return columnsUnsubscribe;
+  } catch (error) {
+    console.error("Error setting up board subscription:", error);
+    return () => {};
+  }
+};

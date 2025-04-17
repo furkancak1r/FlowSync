@@ -61,7 +61,7 @@ export const KanbanProvider = ({ children }: KanbanProviderProps) => {
 
     setLoading(true);
     
-    const unsubscribe = subscribeToBoard((updatedBoard) => {
+    const unsubscribe = subscribeToBoard((updatedBoard: KanbanBoard) => {
       setBoard(updatedBoard);
       setLoading(false);
     });
